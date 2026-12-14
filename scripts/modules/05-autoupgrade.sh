@@ -51,10 +51,28 @@ install_scheduler() {
 
     if [ ! -f "$CONFIG" ]; then
         cat > "$CONFIG" <<'CONF'
-# Smart-Net AutoUpgrade package allowlist.
-# Space-separated package names. Only these explicitly listed packages
-# can be selected for upgrade. APK may still update dependencies if required.
-SMARTNET_AUTOUPGRADE_PACKAGES="ca-bundle curl"
+# Smart-Net AutoUpgrade package allowlist (OpenWrt 25.12 / APK).
+# Only installed packages listed here are selected for scheduled upgrades.
+# APK may still upgrade dependencies required by a selected package.
+#
+# Tier 1: common user-space utilities and network diagnostics.
+# These are useful across Smart-Net installations and do not replace
+# kernel, Wi-Fi, firewall, routing, or base-system components.
+SMARTNET_AUTOUPGRADE_PACKAGES="
+ca-bundle
+curl
+wget-ssl
+ip-full
+ethtool
+tcpdump
+resolveip
+sing-box
+xray-core
+nginx
+sqlite3-cli
+samba4-server
+luci-app-samba4
+"
 CONF
         chmod 0600 "$CONFIG"
         log "Created default package allowlist: $CONFIG"
